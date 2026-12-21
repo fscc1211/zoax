@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#f8f5ff">
+<title>ZOAX — Social World</title>
+
+<style>
+:root {
+  --purple:#a58ae8;
+  --purple-dark:#8667d1;
+  --pink:#f6d8ec;
+  --blue:#dceaff;
+  --bg:#faf8ff;
+  --white:#fff;
+  --text:#39334b;
+  --muted:#9b95a9;
+  --line:#eee9f6;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body {
+  background:#eeeaf5;
+  color:var(--text);
+}
+
+button {
+  cursor:pointer;
+  font:inherit;
+}
+
+.app {
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  margin:auto;
+  background:var(--bg);
+  padding-bottom:90px;
+  overflow:hidden;
+}
+
+/* HEADER */
+
+.header {
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 17px;
+  background:rgba(255,255,255,.9);
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo {
+  width:34px;
+  height:34px;
+  object-fit:contain;
+}
+
+.brand-name {
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--purple-dark);
+}
+
+.header-right {
+  display:flex;
+  gap:10px;
+}
+
+.header-btn {
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:#f4efff;
+  color:var(--purple-dark);
+  font-size:18px;
+}
+
+/* CONTENT */
+
+.content {
+  padding:17px;
+}
+
+.welcome {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.welcome h1 {
+  font-size:21px;
+  font-weight:850;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+.tp {
+  padding:9px 12px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  color:var(--purple-dark);
+}
+
+/* BANNER */
+
+.banner {
+  width:100%;
+  height:145px;
+  border-radius:20px;
+  margin-bottom:20px;
+  background:
+    linear-gradient(130deg,#e9dcff,#f9dfef,#dceaff);
+  background-position:center;
+  background-size:cover;
+  position:relative;
+  overflow:hidden;
+}
+
+.banner-label {
+  position:absolute;
+  bottom:13px;
+  left:14px;
+  background:rgba(255,255,255,.9);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--purple-dark);
+}
+
+/* SHORTCUTS */
+
+.shortcuts {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:22px;
+}
+
+.shortcut {
+  border:1px solid var(--line);
+  background:white;
+  border-radius:17px;
+  padding:12px 4px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:750;
+  color:var(--text);
+}
+
+.shortcut img {
+  width:34px;
+  height:34px;
+  object-fit:contain;
+}
+
+.shortcut:active {
+  transform:scale(.95);
+}
+
+/* SECTION */
+
+.section {
+  margin-bottom:19px;
+}
+
+.section-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.section-title {
+  font-size:15px;
+  font-weight:850;
+}
+
+.see-all {
+  border:0;
+  background:none;
+  color:var(--purple-dark);
+  font-size:11px;
+  font-weight:750;
+}
+
+/* CARDS */
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:15px;
+}
+
+/* RELATIONSHIP */
+
+.friend {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.friend:last-child {
+  margin-bottom:0;
+}
+
+.friend img {
+  width:39px;
+  height:39px;
+  object-fit:cover;
+  border-radius:50%;
+  background:#f1eaff;
+}
+
+.friend-info {
+  flex:1;
+}
+
+.friend-name {
+  font-size:12px;
+  font-weight:850;
+}
+
+.friend-level {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.friend-percent {
+  color:var(--purple-dark);
+  font-size:11px;
+  font-weight:850;
+}
+
+/* UPDATES */
+
+.update {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.update:last-child {
+  border:0;
+}
+
+.update-icon {
+  width:38px;
+  height:38px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+}
+
+.update-name {
+  font-size:12px;
+  font-weight:800;
+}
+
+.update-sub {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+/* CHECK IN */
+
+.checkin {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(120deg,#eee6ff,#fce8f3);
+  padding:16px;
+  border-radius:19px;
+}
+
+.checkin-title {
+  font-size:13px;
+  font-weight:850;
+}
+
+.checkin-sub {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.checkin button {
+  border:0;
+  background:white;
+  color:var(--purple-dark);
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:12px;
+  font-weight:850;
+}
+
+/* NAV */
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:430px;
+  height:73px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);
+  padding:8px 4px;
+  z-index:10;
+}
+
+.nav {
+  border:0;
+  background:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  color:#aaa3b6;
+  font-size:10px;
+  font-weight:750;
+}
+
+.nav img {
+  width:23px;
+  height:23px;
+  object-fit:contain;
+}
+
+.nav.active {
+  color:var(--purple-dark);
+}
+
+.nav.active img {
+  filter:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="./logo.png" alt="ZOAX"
+           onerror="this.style.display='none'">
+      <span class="brand-name">zoax</span>
+    </div>
+
+    <div class="header-right">
+      <button class="header-btn" id="notification">♧</button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section class="welcome">
+      <div>
+        <h1>Hello, Dreamer!</h1>
+        <p>Your world, your connections.</p>
+      </div>
+
+      <div class="tp">
+        ✦ <span id="tpValue">125</span> TP
+      </div>
+    </section>
+
+    <section class="banner"
+      style="background-image:url('./bg_mood.png')">
+      <div class="banner-label">
+        Welcome to ZOAX ✨
+      </div>
+    </section>
+
+    <section class="shortcuts">
+
+      <button class="shortcut" data-tab="world">
+        <img src="./icon_post.png" alt=""
+             onerror="this.style.display='none'">
+        <span>World</span>
+      </button>
+
+      <button class="shortcut" data-tab="meet">
+        <img src="./icon_meet.png" alt=""
+             onerror="this.style.display='none'">
+        <span>Meet</span>
+      </button>
+
+      <button class="shortcut" data-tab="chat">
+        <img src="./icon_chat.png" alt=""
+             onerror="this.style.display='none'">
+        <span>Chat</span>
+      </button>
+
+      <button class="shortcut" data-tab="search">
+        <img src="./icon_settings.png" alt=""
+             onerror="this.style.display='none'">
+        <span>Search</span>
+      </button>
+
+    </section>
+
+    <section class="section">
+
+      <div class="section-header">
+        <span class="section-title">💜 Relationship Insight</span>
+        <button class="see-all">Top 3</button>
+      </div>
+
+      <div class="card" id="friendsList"></div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="section-header">
+        <span class="section-title">Messages & Updates</span>
+        <button class="see-all">See all</button>
+      </div>
+
+      <div class="card">
+
+        <div class="update">
+          <div class="update-icon" style="background:#fce7f3">💗</div>
+          <div>
+            <div class="update-name">Your Best Meet</div>
+            <div class="update-sub">Your connections</div>
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="update-icon" style="background:#eee7ff">✨</div>
+          <div>
+            <div class="update-name">New Match</div>
+            <div class="update-sub">Someone wants to meet you</div>
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="update-icon" style="background:#e3f0ff">💬</div>
+          <div>
+            <div class="update-name">New Message</div>
+            <div class="update-sub">Check your conversations</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="checkin">
+
+      <div>
+        <div class="checkin-title">Daily Check-in ✨</div>
+        <div class="checkin-sub" id="checkinMessage">
+          Your daily reward is waiting!
+        </div>
+      </div>
+
+      <button id="checkinButton">+5 TP</button>
+
+    </section>
+
+  </main>
+
+</div>
+
+<nav class="bottom-nav">
+
+  <button class="nav active" data-tab="home">
+    <img src="./icon_home.png" alt="">
+    <span>Home</span>
+  </button>
+
+  <button class="nav" data-tab="meet">
+    <img src="./icon_meet.png" alt="">
+    <span>Meet</span>
+  </button>
+
+  <button class="nav" data-tab="chat">
+    <img src="./icon_chat.png" alt="">
+    <span>Chat</span>
+  </button>
+
+  <button class="nav" data-tab="profile">
+    <img src="./icon_profile.png" alt="">
+    <span>Me</span>
+  </button>
+
+</nav>
+
+<script>
+
+/* ZOAX DEMO DATA */
+
+const friends = [
+  {
+    name:"Luna",
+    relation:"Bestie",
+    level:12,
+    percent:85,
+    avatar:"avatar_f.png"
+  },
+  {
+    name:"Milo",
+    relation:"Close",
+    level:9,
+    percent:72,
+    avatar:"avatar_m.png"
+  },
+  {
+    name:"Sora",
+    relation:"Buddy",
+    level:7,
+    percent:64,
+    avatar:"avatar_f.png"
+  }
+];
+
+
+/* RENDER FRIENDS */
+
+const friendsList = document.getElementById("friendsList");
+
+friendsList.innerHTML = friends.map(friend => `
+  <div class="friend">
+
+    <img
+      src="./${friend.avatar}"
+      alt="${friend.name}"
+      onerror="this.style.display='none'"
+    >
+
+    <div class="friend-info">
+      <div class="friend-name">${friend.name}</div>
+      <div class="friend-level">
+        ${friend.relation} · LV.${friend.level}
+      </div>
+    </div>
+
+    <div class="friend-percent">
+      ${friend.percent}%
+    </div>
+
+  </div>
+`).join("");
+
+
+/* DAILY CHECK-IN DEMO */
+
+let tp = 125;
+
+const today = new Date().toLocaleDateString("en-CA");
+
+if(localStorage.getItem("zoax_checkin") === today) {
+  document.getElementById("checkinButton").disabled = true;
+  document.getElementById("checkinButton").textContent = "Done";
+  document.getElementById("checkinMessage").textContent =
+    "Already checked in today!";
+}
+
+document.getElementById("checkinButton").onclick = function() {
+
+  if(localStorage.getItem("zoax_checkin") === today) return;
+
+  tp += 5;
+
+  document.getElementById("tpValue").textContent = tp;
+
+  localStorage.setItem("zoax_checkin",today);
+
+  this.disabled = true;
+  this.textContent = "Done";
+
+  document.getElementById("checkinMessage").textContent =
+    "Successfully checked in! +5 TP";
+
+};
+
+
+/* NAVIGATION DEMO */
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    const tab = button.dataset.tab;
+
+    document.querySelectorAll(".nav").forEach(nav => {
+      nav.classList.toggle("active",nav.dataset.tab === tab);
+    });
+
+    console.log("ZOAX tab:",tab);
+
+  });
+
+});
+
+
+/* NOTIFICATIONS */
+
+document.getElementById("notification").onclick = () => {
+  alert("No new notifications 💜");
+};
+
+</script>
+
+</body>
+</html>
